@@ -1,0 +1,9 @@
+CardioVUS Challenge — student GitHub package
+
+README.md is the complete assignment description.
+student_template/ contains the skeleton each team may clone.
+
+The real genomic dataset is NOT included: the instructor must first download,
+expert-curate, annotate, split and distribute data according to the private guide.
+Do not treat any synthetic demonstration data as genuine biological evidence.
+The instructor-only scripts and hidden labels are not part of this package.
