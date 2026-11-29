@@ -4,6 +4,11 @@ title: CardioVUS Challenge
 ---
 
 # CardioVUS Challenge — the project
+> **STUDENT STARTER PACKAGE**
+>
+> [**Open the student starter files →**](https://github.com/valentynaprovaznik/CardioVUS-Challenge/tree/main/CardioVUS_Student_GitHub_Starter/student_template)
+>
+> Start here to obtain the Python templates, project instructions, and submission checker.
 
 **Computer-Aided Medical Diagnostics (MPA-PRM) — Application III: bioinformatics data**  
 **Topic:** AI-assisted prioritization of genetic variants associated with inherited cardiomyopathies
