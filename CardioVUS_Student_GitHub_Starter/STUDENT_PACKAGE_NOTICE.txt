@@ -1,9 +1,11 @@
-CardioVUS Challenge — student GitHub package
+CardioVUS Challenge — READY classroom release (2026-11-29)
 
-README.md is the complete assignment description.
-student_template/ contains the skeleton each team may clone.
+The GitHub repository contains the complete public assignment and an intentionally unfinished Python student_template.
+The four real student CSV datasets are NOW PREPARED and are distributed through the course Moodle resource "Link for data".
+Students must download the Moodle ZIP, extract the data/ directory inside student_template/, and implement the ML model.
 
-The real genomic dataset is NOT included: the instructor must first download,
-expert-curate, annotate, split and distribute data according to the private guide.
-Do not treat any synthetic demonstration data as genuine biological evidence.
-The instructor-only scripts and hidden labels are not part of this package.
+Student files: train.csv (478), validation.csv (155), vus.csv (4185), smoke.csv (12).
+All required GRCh38 101-bp sequences and gnomAD population frequencies are embedded; no external genomic database download is necessary.
+
+The hidden test data, hidden labels, ClinVar mappings, scoring keys and instructor scripts are NOT on GitHub and must remain private.
+Provisional ClinVar-derived labels are classroom reference targets only, not clinically validated diagnostic truth.
