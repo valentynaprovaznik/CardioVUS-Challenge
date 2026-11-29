@@ -1,5 +1,7 @@
 # CardioVUS Challenge — the project
 
+> **29 November 2026 classroom release:** final student schema and dataset counts below supersede earlier drafts. Data ZIP is distributed through Moodle; GitHub hosts the code starter and instructions.
+
 **Computer-Aided Medical Diagnostics (MPA-PRM) — Application III: bioinformatics data**  
 **Topic:** AI-assisted prioritization of genetic variants associated with inherited cardiomyopathies
 
@@ -39,37 +41,60 @@ The challenge focuses on **sarcomeric hypertrophic cardiomyopathy (HCM)** to kee
 
 Your work should demonstrate that you can understand the input data, engineer biologically sensible features, train and validate an algorithm, avoid data leakage, and explain what its results do and **do not** mean.
 
-## What you get
+## What you get — complete prepared data
 
-The instructor provides a *prepared and quality-checked* export, not raw FASTQ reads. Variant calling, genome alignment, gene–disease curation, and reference-sequence extraction take place before the lab.
+**All required genomic data are supplied by the instructor in Moodle, under “Link for data”.** Download the data-only ZIP and extract its `data/` folder into the team's `student_template/` project folder. There is **no need to download reference FASTA, VCF, ClinVar, gnomAD or Ensembl VEP data**, and there is no need to run an external genomic annotation pipeline. The datasets contain the reference 101-base context and population-frequency annotations already.
 
-```text
-data/
-    train.csv             labeled examples for fitting models
-    validation.csv        labeled examples for model selection
-    vus.csv               genuinely uncertain variants; labels absent
-    smoke.csv             small unlabeled example for testing predict
-    DATA_DICTIONARY.md    definitions, units and missing-value rules
-    SOURCES.md            data provenance, release dates and limitations
-```
+| File in Moodle data ZIP | Number of variants | Purpose |
+|---|---:|---|
+| `data/train.csv` | 478 | Supervised fitting: 180 provisional P/LP (1), 298 provisional B/LB (0) |
+| `data/validation.csv` | 155 | Supervised model selection: 59 provisional P/LP, 96 provisional B/LB |
+| `data/vus.csv` | 4,185 | Unclassified variants to rank; **no labels** |
+| `data/smoke.csv` | 12 | Unlabeled format check, sampled from validation |
+| `data/DATA_DICTIONARY.md` | — | Exact data dictionary and missing-value handling |
+| `data/SOURCES.md` | — | Provenance, versions and scientific limitations |
+| **Hidden instructor test** | **155** | **Never supplied to students**; used for the final leaderboard |
 
-Each input row represents **one distinct single-nucleotide variant** in a GRCh38-associated cardiomyopathy gene. Required columns include:
+The permitted feature schema is the **actual CSV header**, not illustrative VEP metadata:
 
 | Column | Meaning |
 |---|---|
-| `variant_id` | anonymized, stable variant identifier — **not** a ClinVar accession |
-| `gene` | gene symbol |
-| `ref`, `alt` | reference and alternate nucleotide |
-| `sequence_101bp` | 101-base reference sequence, with the variant at the central position (index 50) |
-| `consequence` | precomputed consequence category (such as missense, stop gained, splice-related) |
-| `gnomad_af` | population allele frequency when available; missing is not zero |
-| `protein_position_fraction` | normalized position within a selected protein transcript, if available |
-| `conservation_phylop` | precomputed conservation feature when available |
-| `label` | only in labeled files: `1` for P/LP, `0` for B/LB |
+| `variant_id` | Anonymous unique identifier; not a ClinVar accession |
+| `gene` | One of `MYH7`, `MYBPC3`, `TNNT2`, `TNNI3`, `TPM1`, `ACTC1`, `MYL2`, `MYL3` |
+| `ref`, `alt` | Reference and substituted GRCh38 nucleotide |
+| `sequence_101bp` | 101-character **reference** DNA sequence; `sequence_101bp[50] == ref` |
+| `protein_position` | MANE transcript residue position where defined |
+| `gnomad_af` | Exome frequency where available, otherwise genome frequency |
+| `gnomAD_exomes_AF` | gnomAD v4.1.1 exome allele frequency |
+| `gnomAD_genomes_AF` | gnomAD v4.1.1 genome allele frequency |
+| `gnomAD_genomes_AF_grpmax` | Highest frequency across the included genomic ancestry groups |
+| `label` | **Only in train and validation**: 1 = provisional P/LP, 0 = provisional B/LB |
 
-The precise schema is defined in `DATA_DICTIONARY.md`, which takes precedence over examples. The competition files exclude ClinVar classifications, accession numbers, review status, submission counts, and other features that directly disclose the target. Raw genomic coordinates and source-to-variant mappings remain with the instructor.
+**Missing AF is not zero.** Empty feature values are expected; process them explicitly. The sequence contains the REF base at the middle, **not the ALT base**. Detailed VEP `consequence` and `impact` fields, ClinVar accessions, positions and review categories are intentionally **not included**. Any reference to those columns in older preliminary project documents is superseded by this schema.
 
-**You may not alter the provided input files or fetch hidden labels from ClinVar or another database.** Your model must be based on the provided, permitted features. Public literature and AI-assisted coding are allowed, but use of external allele-specific pathogenicity lookups to reproduce the benchmark labels is not.
+**Use-case limitation:** This is a fixed, reproducible **educational machine-learning benchmark**. Labels were automatically screened for HCM relevance from public ClinVar submissions but were not manually adjudicated. Validation metrics are not clinical pathogenicity accuracy. The unlabeled VUS set is for prioritization only.
+
+### Get the starter code
+
+[**Open the student template in this GitHub repository**](CardioVUS_Student_GitHub_Starter/student_template/) — the starter `train.py` and `predict.py` are intentionally unfinished and must be implemented by the team. The Moodle ZIP supplies the `data/` directory, which the public repository does **not** contain.
+
+Typical layout after downloading the Moodle data ZIP:
+
+```text
+student_template/
+    data/
+        train.csv
+        validation.csv
+        vus.csv
+        smoke.csv
+        DATA_DICTIONARY.md
+        SOURCES.md
+    train.py
+    predict.py
+    check_handin.py
+    README.md
+    pyproject.toml
+```
 
 ## Your mission
 
@@ -135,12 +160,12 @@ A submission is valid only if it predicts exactly once for every provided `varia
 
 ## Getting started, step by step
 
-**Before the session:** Review [Lab 6: Vibe coding](https://tomasvicar.github.io/AUI-public/labs/vibe-coding.html). Check that your agent, GitHub authentication and MetaCentrum access work. Do not place API keys or personal credentials into project files. Use `uv` for a local Python environment and `git`/`gh` for version control as practiced in Lab 6.
+**Before the session:** Download the complete data ZIP from Moodle's “Link for data” resource; genomic data do not need external downloads. Review [Lab 6: Vibe coding](https://tomasvicar.github.io/AUI-public/labs/vibe-coding.html). Check that your agent, GitHub authentication and MetaCentrum access work. Do not place API keys or personal credentials into project files. Use `uv` for a local Python environment and `git`/`gh` for version control as practiced in Lab 6.
 
 **During the session:**
 
 1. Create or open your team's **private GitHub repository** and invite the course's designated evaluator (the exact GitHub handle will be supplied by the instructor).
-2. Copy the supplied starter files, create `PLAN.md`, inspect `DATA_DICTIONARY.md`, and commit the initial state.
+2. Copy the [student template](CardioVUS_Student_GitHub_Starter/student_template/), extract the Moodle ZIP so that `data/train.csv` etc. are inside the project, create `PLAN.md`, inspect `data/DATA_DICTIONARY.md`, and commit the initial state.
 3. Implement a baseline, test it on `smoke.csv`, and commit.
 4. Add feature engineering, model comparison and systematic optimization; commit working stages and push periodically.
 5. Save your trained model, `vus_ranked.csv`, logged trials, and report; verify predictions from a fresh process.
@@ -161,10 +186,10 @@ models/               trained model or reproducible training artifacts
 vus_ranked.csv        all provided VUS ranked by score
 report.md             at most 3 pages / approximately 1,500 words
 PLAN.md               decisions, tests, and division of work
-pyproject.toml        pinned package dependencies; commit uv.lock if using uv
+pyproject.toml        version-constrained package dependencies; commit uv.lock if using uv
 ```
 
-The `README.md` must give **commands that work from a clean environment**, without API keys, internet access, or a previously configured Python session. Do not commit full ClinVar downloads, large reference genomes, private patient data, `.venv/`, API keys or temporary files.
+The `README.md` must give **commands that work from a clean environment**, without API keys or a previously configured Python session; after dependencies are installed, inference must also work offline. Do not commit full ClinVar downloads, large reference genomes, private patient data, `.venv/`, API keys or temporary files.
 
 ### Report to the cardiogenetics laboratory
 
