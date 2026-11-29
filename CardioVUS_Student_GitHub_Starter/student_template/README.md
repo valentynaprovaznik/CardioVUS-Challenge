@@ -4,28 +4,31 @@ Team name: REPLACE_ME
 Student 1: REPLACE_ME  
 Student 2: REPLACE_ME
 
-## Setup
+## Get the datasets
+Download **Link for data** (data-only ZIP) in course Moodle. Extract the `data/` folder **here**, next to `train.py` and `predict.py`. Confirm that `data/train.csv`, `data/validation.csv`, `data/vus.csv`, and `data/smoke.csv` exist. Reference DNA sequences and gnomAD frequencies are already included; do not download external FASTA/ClinVar/VEP/gnomAD data. Read `data/DATA_DICTIONARY.md`.
 
-Document the commands to create a clean, pinned Python environment here.
+## Setup
+Document the exact local Python environment and installation commands. Dependencies are declared in `pyproject.toml`. Once installed, **prediction must run offline** with no API calls or credentials.
 
 ## Train
+Document a reproducible training command using `data/train.csv`, with `data/validation.csv` reserved for model selection. Save the trained model and preprocessing pipeline together under `models/`. The provided `train.py` is intentionally unfinished.
 
-Document the command that trains your final model from `data/train.csv` and `data/validation.csv`, saving a model artifact.
-
-## Predict
-
-Implement and verify this interface:
-
+## Predict — required interface
+Implement `predict.py` with this exact command-line interface:
 ```bash
-python predict.py --input <variants.csv> --model <model.joblib> --output <predictions.csv>
+python predict.py --input data/smoke.csv --model models/model.joblib --output smoke_predictions.csv
 ```
+For any input CSV conforming to the feature schema, output exactly `variant_id,score` with **one finite numeric score per input ID**. Higher means higher review priority. The supplied `predict.py` is an unfinished starter.
 
-The output is a CSV with the header `variant_id,score`. Exactly one finite score per input ID.
+## Validation and hyperparameter search
+Compare two approaches, report AP and nDCG@50, and log at least 8 trials covering at least 3 hyperparameters in `hpo/trials.csv`. Use training and validation only: the hidden test is not available.
 
-## Hyperparameter search
+## Rank VUS
+Generate `vus_ranked.csv` containing all 4,185 `variant_id` values from `data/vus.csv`, along with `score` and ascending `rank` (highest score is rank 1). These are **not clinical classifications**.
 
-Document the command, objective, seed, parameter search space and budget. Save every trial in `hpo/trials.csv`.
+## Report and hand-in
+Complete `report.md` (approximately 1,500 words maximum), `PLAN.md`, `hpo/trials.csv`, final model, training code and this README. Run `python check_handin.py`, check a real smoke prediction, then **commit and push to your team's private GitHub repository before 17:00**.
 
-## Reproduction and limitations
+The hidden leaderboard is S = 0.60 × nDCG@50 + 0.40 × AP, measured on instructor-held provisional labels. Do not query external databases for allele-specific classifications. Disclose AI tools and make no clinical claims.
 
-Explain how the evaluation is replicated with no network/API keys. State model limitations.
+Full public assignment: https://github.com/valentynaprovaznik/CardioVUS-Challenge
