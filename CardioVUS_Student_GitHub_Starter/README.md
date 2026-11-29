@@ -76,7 +76,7 @@ The permitted feature schema is the **actual CSV header**, not illustrative VEP 
 
 ### Get the starter code
 
-[**Open the student template in this GitHub repository**](CardioVUS_Student_GitHub_Starter/student_template/) — the starter `train.py` and `predict.py` are intentionally unfinished and must be implemented by the team. The Moodle ZIP supplies the `data/` directory, which the public repository does **not** contain.
+[**Open the student template in this GitHub repository**](https://github.com/valentynaprovaznik/CardioVUS-Challenge/tree/main/CardioVUS_Student_GitHub_Starter/student_template/) — the starter `train.py` and `predict.py` are intentionally unfinished and must be implemented by the team. The Moodle ZIP supplies the `data/` directory, which the public repository does **not** contain.
 
 Typical layout after downloading the Moodle data ZIP:
 
@@ -165,7 +165,7 @@ A submission is valid only if it predicts exactly once for every provided `varia
 **During the session:**
 
 1. Create or open your team's **private GitHub repository** and invite the course's designated evaluator (the exact GitHub handle will be supplied by the instructor).
-2. Copy the [student template](CardioVUS_Student_GitHub_Starter/student_template/), extract the Moodle ZIP so that `data/train.csv` etc. are inside the project, create `PLAN.md`, inspect `data/DATA_DICTIONARY.md`, and commit the initial state.
+2. Copy the [student template](https://github.com/valentynaprovaznik/CardioVUS-Challenge/tree/main/CardioVUS_Student_GitHub_Starter/student_template/), extract the Moodle ZIP so that `data/train.csv` etc. are inside the project, create `PLAN.md`, inspect `data/DATA_DICTIONARY.md`, and commit the initial state.
 3. Implement a baseline, test it on `smoke.csv`, and commit.
 4. Add feature engineering, model comparison and systematic optimization; commit working stages and push periodically.
 5. Save your trained model, `vus_ranked.csv`, logged trials, and report; verify predictions from a fresh process.
