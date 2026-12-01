@@ -1,0 +1,13 @@
+rank,team,combined_S,ndcg_at_50,average_precision,method
+1,"KaneOlise",0.999778,1.000000,0.999444,"Shallow gradient boosting (decision stumps)"
+2,"SarcoLinMax",0.999440,1.000000,0.998600,"Four-model ensemble: LR, ExtraTrees, XGBoost, LightGBM"
+3,"StisHik",0.998799,1.000000,0.996997,"Evidence-based elastic-net logistic regression"
+4,"Cardio_vus",0.997667,1.000000,0.994167,"CatBoost + HistGB + logistic regression ensemble"
+5,"zelnicek-vavrousek",0.990030,0.986118,0.995900,"Tuned histogram gradient boosting"
+6,"BachOri",0.980119,0.986262,0.970903,"Logistic regression + HistGB with interactions"
+7,"Fik&Bejk",0.956885,0.957847,0.955442,"HistGB + logistic regression ensemble"
+8,"Eminem",0.921188,0.939174,0.894210,"Logistic regression on engineered features"
+9,"AppIV-Bio",0.900840,0.904060,0.896011,"Logistic regression + HistGB ensemble"
+10,"Dřez",0.886931,0.891220,0.880497,"Logistic regression + HistGB ensemble"
+11,"Seiros-genes",0.872859,0.877798,0.865449,"Tuned CatBoost"
+12,"HiJack_CardioVUS",0.870192,0.867597,0.874086,"HistGB with engineered sequence/AF features"
