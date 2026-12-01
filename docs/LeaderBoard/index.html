@@ -26,9 +26,9 @@ h2{font-size:19px;margin:2.1rem 0 .65rem}.legend{margin-top:11px;display:flex;fl
 .notes div{border-top:1px solid var(--line);padding-top:12px;color:#cbd5e1}
 .notes strong{display:block;color:#e5e9f1;margin-bottom:4px}
 a{color:#8bd0ff;text-underline-offset:3px}
-.small{font-size:13px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}.glossary{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:12px 22px;max-width:950px}.glossary dt{font-weight:700;color:#e5e9f1}.glossary dd{margin:0;color:#cbd5e1}@media(max-width:620px){.glossary{display:block}.glossary dt{margin-top:14px}}
 </style></head><body><main>
-<h1>Leaderboard: CardioVUS Challenge</h1>
+<h1>Leaderboard: Application project III, CardioVUS</h1>
 <p class="sub">Computer-Aided Medical Diagnostics (MPA-PRM) · FEEC BUT · Academic year 2026/27</p>
 <p class="context"><strong>Hidden test:</strong> 155 variants (59 provisional P/LP, 96 provisional B/LB) &nbsp;·&nbsp; <strong>Teams:</strong> 12 &nbsp;·&nbsp; <strong>Evaluated:</strong> 1 December 2026</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Combined score S</th><th scope="col">nDCG@50</th><th scope="col">Average precision</th><th scope="col">Algorithm summary</th></tr></thead>
@@ -45,13 +45,24 @@ a{color:#8bd0ff;text-underline-offset:3px}
 <tr class=""><td class="rank">11</td><th scope="row" class="team">Seiros-genes</th><td class="score"><strong>0.872859</strong><div class="bar"><span style="width:87.286%"></span></div></td><td class="number">0.877798</td><td class="number">0.865449</td><td class="method">Tuned CatBoost</td></tr>
 <tr class=""><td class="rank">12</td><th scope="row" class="team">HiJack_CardioVUS</th><td class="score"><strong>0.870192</strong><div class="bar"><span style="width:87.019%"></span></div></td><td class="number">0.867597</td><td class="number">0.874086</td><td class="method">HistGB with engineered sequence/AF features</td></tr></tbody></table></div>
 <div class="legend"><span><i class="swatch"></i>Top quarter (3 of 12 teams)</span><span><i class="swatch upper"></i>Upper half (6 of 12 teams)</span></div>
-<div class="notes"><div><strong>Combined competition score</strong>S = 0.60 × nDCG@50 + 0.40 × Average Precision. Scores range from 0 to 1; higher is better.</div>
+<div class="notes" id="definitions"><div><strong>Combined competition score</strong>S = 0.60 × nDCG@50 + 0.40 × Average Precision. Scores range from 0 to 1; higher is better.</div>
 <div><strong>nDCG@50</strong>Rewards ranking provisional pathogenic/likely pathogenic variants earlier among the first 50 results.</div>
 <div><strong>Average precision (AP)</strong>Evaluates precision–recall ranking quality over all 155 hidden variants.</div>
 <div><strong>Separate VUS ranking</strong>Each team also ranked 4,185 unlabeled VUS for expert review. They are not clinically reclassified or included in the hidden benchmark.</div></div>
+<section id="summary"><h2>Summary of results</h2>
+<p>All 12 teams generated valid numerical scores for the same 155 hidden variants. The top four teams achieved <strong>nDCG@50 = 1.000000</strong>; the leading team achieved <strong>S = 0.999778</strong>. The range across all teams was <strong>S = 0.870192–0.999778</strong>.</p>
+<p>The scores are unusually high for a real-world clinical task. They reflect agreement with an intentionally restricted, provisional educational benchmark and should not be used to claim clinical performance. Differences between leading teams are small and should be interpreted cautiously.</p>
+<h2>Glossary</h2>
+<dl class="glossary">
+<dt>Combined score (S)</dt><dd>60% of nDCG@50 plus 40% of average precision; used to order the leaderboard.</dd>
+<dt>nDCG@50</dt><dd>Normalized Discounted Cumulative Gain at the first 50 ranks; gives greater weight to provisional P/LP variants placed near the beginning.</dd>
+<dt>Average precision (AP)</dt><dd>Summarizes the precision–recall curve over all hidden variants.</dd>
+<dt>LR / HistGB / HPO</dt><dd>Logistic regression / histogram-based gradient boosting / hyperparameter optimization.</dd>
+<dt>VUS</dt><dd>Variant of uncertain significance: included in a separate ranking task without an adjudicated binary benchmark label.</dd>
+</dl></section>
 <h2>Scientific and grading notes</h2>
 <p>These are results of a <strong>classroom benchmark using provisional ClinVar-derived labels</strong>, not clinical evidence of pathogenicity. Near-perfect scores reflect agreement with selected reference labels and do not establish patient-level diagnostic reliability.</p>
 <p>Individual course grades are calculated separately from the hidden leaderboard: 70 × S plus up to 15 points for reproducibility, 10 for methodology and 5 for the technical report (100 rubric points, divided by 10).</p>
 <p class="small">Only team names, short algorithm descriptions and competition metrics are public. Student identities, private repository URLs, reference labels and individual grades remain confidential.</p>
-<p><a href="results.csv">Download leaderboard as CSV</a> · <a href="https://github.com/valentynaprovaznik/CardioVUS-Challenge/tree/main/LeaderBoard">GitHub source</a> · <a href="https://valentynaprovaznik.github.io/CardioVUS-Challenge/">CardioVUS project</a></p>
+<p><a href="results.csv">Download leaderboard as CSV</a> · <a href="#summary">Summary of results</a> · <a href="https://github.com/valentynaprovaznik/CardioVUS-Challenge/tree/main/LeaderBoard">GitHub source</a> · <a href="https://valentynaprovaznik.github.io/CardioVUS-Challenge/">CardioVUS project</a></p>
 </main></body></html>
