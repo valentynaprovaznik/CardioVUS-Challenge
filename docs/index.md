@@ -10,6 +10,8 @@ title: CardioVUS Challenge
 
 > **29 November 2026 classroom release:** final student schema and dataset counts below supersede earlier drafts. Data ZIP is distributed through Moodle; GitHub hosts the code starter and instructions.
 
+> **[CardioVUS leaderboard — evaluation in progress](LeaderBoard/)** · [GitHub leaderboard source](https://github.com/valentynaprovaznik/CardioVUS-Challenge/LeaderBoard)
+
 **Computer-Aided Medical Diagnostics (MPA-PRM) — Application III: bioinformatics data**  
 **Topic:** AI-assisted prioritization of genetic variants associated with inherited cardiomyopathies
 
