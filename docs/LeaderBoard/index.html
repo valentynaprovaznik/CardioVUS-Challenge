@@ -1,29 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CardioVUS — Leaderboard</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardioVUS Challenge · Hidden Leaderboard 2026/27</title>
+<meta name="description" content="Hidden-test ranking of 12 student machine-learning teams in CardioVUS Challenge, FEEC BUT 2026/27.">
 <style>
-:root{color-scheme:dark}body{background:#121519;color:#e5e9ef;margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:1180px;padding:32px 24px 70px;margin:auto}h1{font-size:clamp(28px,4vw,40px);margin:0 0 2px}.sub{color:#aab5c2}
-.status{background:#252b33;border-left:4px solid #6da9df;padding:14px 18px;margin:26px 0;border-radius:4px}
-table{width:100%;border-collapse:collapse;text-align:left}th{background:#262b32;padding:13px;font-size:15px}td{padding:12px 13px;border-top:1px solid #3a424c}
-.team{font-weight:bold}.container{border:1px solid #3a424c;border-radius:7px;overflow:hidden}p{max-width:950px}a{color:#8ac8f6}section{margin-top:32px}.muted{color:#adb8c3}
-</style></head>
-<body><main><h1>Leaderboard: CardioVUS Challenge</h1>
-<p class="sub">Computer-Aided Medical Diagnostics (MPA-PRM) · FEEC BUT · 2026/27 · Hidden test set, 155 variants</p>
-<p class="status"><strong>Evaluation in progress.</strong> 0 of 12 teams have verified hidden-test scores. A team awaiting evaluation has not received a zero.</p>
-<h2>Hidden leaderboard</h2><div class="container"><table><thead><tr><th>Rank</th><th>Team</th><th>Combined S</th><th>nDCG@50</th><th>Average precision</th><th>Methods</th></tr></thead>
-<tbody><tr><td>—</td><td>Verified results not yet available</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
-<section><h2>Participating teams — pending verification</h2><div class="container"><table><thead><tr><th>Team</th><th>Evaluation status</th></tr></thead><tbody><tr><td class="team">AppIV-Bio</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">BachOri</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">Cardio_vus</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">Dřez</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">Eminem</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">Fik&amp;Bejk</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">HiJack_CardioVUS</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">KaneOlise</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">SarcoLinMax</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">Seiros-genes</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">StisHik</td><td>Awaiting evaluation</td></tr>
-<tr><td class="team">zelnicek-vavrousek</td><td>Awaiting evaluation</td></tr></tbody></table></div></section>
-<section><h2>How scores are calculated</h2><p><strong>S = 0.60 × nDCG@50 + 0.40 × Average Precision.</strong> Higher is better. The first metric rewards correct ordering among the first 50 variants, while the second summarizes the full precision–recall ranking. All teams will be evaluated on the same 155-variant hidden set.</p>
-<p class="muted">The reference labels are provisional educational targets, not clinical pathogenicity determinations. Private student identities, individual course grades, hidden labels and private repository addresses are not published.</p></section>
-<p><a href="https://github.com/valentynaprovaznik/CardioVUS-Challenge/LeaderBoard">Open GitHub repository leaderboard</a></p></main></body></html>
+:root{color-scheme:dark;--bg:#14171b;--panel:#22272d;--line:#3a424c;--text:#e9edf3;--muted:#aab5c2;--blue:#6ebaf4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1480px,100%);margin:0 auto;padding:24px 24px 74px}
+h1{font-size:clamp(28px,3.8vw,40px);margin:0 0 0.3rem;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-weight:500}.context{margin:1rem 0 1.5rem;color:#c7d2de}
+.table-scroll{border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1000px}
+thead th{background:#242a30;text-align:left;font-size:15px;line-height:1.35;padding:15px 14px;white-space:nowrap}
+thead th:first-child{text-align:center}
+tbody td,tbody th{border-top:1px solid var(--line);padding:12px 14px;font-size:15px}
+tbody th{text-align:left;font-weight:700;white-space:nowrap}
+tbody tr.topquarter{background:#214564}tbody tr.upperhalf{background:#1b344c}
+.rank{width:42px;text-align:center;color:#b8c5d0}.score{min-width:155px;text-align:right;font-variant-numeric:tabular-nums}
+.number{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.method{font-size:14px;min-width:280px}.bar{height:5px;border-radius:20px;margin-top:8px;background:#3e4852;overflow:hidden}.bar span{display:block;height:100%;background:#79bdf0;border-radius:20px}
+h2{font-size:19px;margin:2.1rem 0 .65rem}.legend{margin-top:11px;display:flex;flex-wrap:wrap;gap:12px 26px;color:#cbd5df;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.swatch{width:17px;height:17px;border-radius:4px;display:inline-block;background:#214564;border:1px solid #456889}
+.swatch.upper{background:#1b344c;border-color:#34546c}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px}
+.notes div{border-top:1px solid var(--line);padding-top:12px;color:#cbd5e1}
+.notes strong{display:block;color:#e5e9f1;margin-bottom:4px}
+a{color:#8bd0ff;text-underline-offset:3px}
+.small{font-size:13px;color:var(--muted)}
+</style></head><body><main>
+<h1>Leaderboard: CardioVUS Challenge</h1>
+<p class="sub">Computer-Aided Medical Diagnostics (MPA-PRM) · FEEC BUT · Academic year 2026/27</p>
+<p class="context"><strong>Hidden test:</strong> 155 variants (59 provisional P/LP, 96 provisional B/LB) &nbsp;·&nbsp; <strong>Teams:</strong> 12 &nbsp;·&nbsp; <strong>Evaluated:</strong> 1 December 2026</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Combined score S</th><th scope="col">nDCG@50</th><th scope="col">Average precision</th><th scope="col">Algorithm summary</th></tr></thead>
+<tbody><tr class="topquarter"><td class="rank">1</td><th scope="row" class="team">KaneOlise</th><td class="score"><strong>0.999778</strong><div class="bar"><span style="width:99.978%"></span></div></td><td class="number">1.000000</td><td class="number">0.999444</td><td class="method">Shallow gradient boosting (decision stumps)</td></tr>
+<tr class="topquarter"><td class="rank">2</td><th scope="row" class="team">SarcoLinMax</th><td class="score"><strong>0.999440</strong><div class="bar"><span style="width:99.944%"></span></div></td><td class="number">1.000000</td><td class="number">0.998600</td><td class="method">Four-model ensemble: LR, ExtraTrees, XGBoost, LightGBM</td></tr>
+<tr class="topquarter"><td class="rank">3</td><th scope="row" class="team">StisHik</th><td class="score"><strong>0.998799</strong><div class="bar"><span style="width:99.880%"></span></div></td><td class="number">1.000000</td><td class="number">0.996997</td><td class="method">Evidence-based elastic-net logistic regression</td></tr>
+<tr class="upperhalf"><td class="rank">4</td><th scope="row" class="team">Cardio_vus</th><td class="score"><strong>0.997667</strong><div class="bar"><span style="width:99.767%"></span></div></td><td class="number">1.000000</td><td class="number">0.994167</td><td class="method">CatBoost + HistGB + logistic regression ensemble</td></tr>
+<tr class="upperhalf"><td class="rank">5</td><th scope="row" class="team">zelnicek-vavrousek</th><td class="score"><strong>0.990030</strong><div class="bar"><span style="width:99.003%"></span></div></td><td class="number">0.986118</td><td class="number">0.995900</td><td class="method">Tuned histogram gradient boosting</td></tr>
+<tr class="upperhalf"><td class="rank">6</td><th scope="row" class="team">BachOri</th><td class="score"><strong>0.980119</strong><div class="bar"><span style="width:98.012%"></span></div></td><td class="number">0.986262</td><td class="number">0.970903</td><td class="method">Logistic regression + HistGB with interactions</td></tr>
+<tr class=""><td class="rank">7</td><th scope="row" class="team">Fik&amp;Bejk</th><td class="score"><strong>0.956885</strong><div class="bar"><span style="width:95.689%"></span></div></td><td class="number">0.957847</td><td class="number">0.955442</td><td class="method">HistGB + logistic regression ensemble</td></tr>
+<tr class=""><td class="rank">8</td><th scope="row" class="team">Eminem</th><td class="score"><strong>0.921188</strong><div class="bar"><span style="width:92.119%"></span></div></td><td class="number">0.939174</td><td class="number">0.894210</td><td class="method">Logistic regression on engineered features</td></tr>
+<tr class=""><td class="rank">9</td><th scope="row" class="team">AppIV-Bio</th><td class="score"><strong>0.900840</strong><div class="bar"><span style="width:90.084%"></span></div></td><td class="number">0.904060</td><td class="number">0.896011</td><td class="method">Logistic regression + HistGB ensemble</td></tr>
+<tr class=""><td class="rank">10</td><th scope="row" class="team">Dřez</th><td class="score"><strong>0.886931</strong><div class="bar"><span style="width:88.693%"></span></div></td><td class="number">0.891220</td><td class="number">0.880497</td><td class="method">Logistic regression + HistGB ensemble</td></tr>
+<tr class=""><td class="rank">11</td><th scope="row" class="team">Seiros-genes</th><td class="score"><strong>0.872859</strong><div class="bar"><span style="width:87.286%"></span></div></td><td class="number">0.877798</td><td class="number">0.865449</td><td class="method">Tuned CatBoost</td></tr>
+<tr class=""><td class="rank">12</td><th scope="row" class="team">HiJack_CardioVUS</th><td class="score"><strong>0.870192</strong><div class="bar"><span style="width:87.019%"></span></div></td><td class="number">0.867597</td><td class="number">0.874086</td><td class="method">HistGB with engineered sequence/AF features</td></tr></tbody></table></div>
+<div class="legend"><span><i class="swatch"></i>Top quarter (3 of 12 teams)</span><span><i class="swatch upper"></i>Upper half (6 of 12 teams)</span></div>
+<div class="notes"><div><strong>Combined competition score</strong>S = 0.60 × nDCG@50 + 0.40 × Average Precision. Scores range from 0 to 1; higher is better.</div>
+<div><strong>nDCG@50</strong>Rewards ranking provisional pathogenic/likely pathogenic variants earlier among the first 50 results.</div>
+<div><strong>Average precision (AP)</strong>Evaluates precision–recall ranking quality over all 155 hidden variants.</div>
+<div><strong>Separate VUS ranking</strong>Each team also ranked 4,185 unlabeled VUS for expert review. They are not clinically reclassified or included in the hidden benchmark.</div></div>
+<h2>Scientific and grading notes</h2>
+<p>These are results of a <strong>classroom benchmark using provisional ClinVar-derived labels</strong>, not clinical evidence of pathogenicity. Near-perfect scores reflect agreement with selected reference labels and do not establish patient-level diagnostic reliability.</p>
+<p>Individual course grades are calculated separately from the hidden leaderboard: 70 × S plus up to 15 points for reproducibility, 10 for methodology and 5 for the technical report (100 rubric points, divided by 10).</p>
+<p class="small">Only team names, short algorithm descriptions and competition metrics are public. Student identities, private repository URLs, reference labels and individual grades remain confidential.</p>
+<p><a href="results.csv">Download leaderboard as CSV</a> · <a href="https://github.com/valentynaprovaznik/CardioVUS-Challenge/tree/main/LeaderBoard">GitHub source</a> · <a href="https://valentynaprovaznik.github.io/CardioVUS-Challenge/">CardioVUS project</a></p>
+</main></body></html>
